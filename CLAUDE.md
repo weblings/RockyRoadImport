@@ -31,10 +31,22 @@ and fix it in the same pass rather than leaving it for a later cleanup.
 - After any move: run `python3 docs/check-links.sh` and `bash docs/check-lessons.sh`, then grep
   repo-wide for the old filename — the checker only scans `docs/`.
 
-## Tasks live in beads, and close via the archive
+## Tasks live in beads, sync via Dolt remote, close via the archive
 
-- Find work with `bd ready` / `bd list`; details with `bd show <id>`.
-- Export before staging: `bd export -o .beads/issues.jsonl`, then `git add` the export with the change.
-- Import after pulling: `bd import` to pick up teammates' exported issues.
+- Find work with `bd ready` / `bd list`; details with `bd show <id>`. Pin bd 1.4.0
+  (schema v74; 1.3.x must not touch the store). Per machine/agent: distinct
+  `BEADS_ACTOR` + per-machine `node_id`, never committed.
+- Sync is the Dolt remote (`sync.remote` git+https, `refs/dolt/data` on this public
+  repo). Fresh clone: `bd bootstrap` clones the DB credential-free for reads; writes
+  need GitHub write access. Claim protocol: `bd sync` exit 0 → claim → `bd sync`
+  immediately → verify assignee is still you → work (cross-replica claims settle
+  last-write-wins). Sync at session start/end and after claim/close. Exit 2 = merge
+  conflict: stop, alert a human, never auto-resolve. Never `--sandbox` for sync,
+  never `--reinit-local`, never force push. Windows: embedded `bd sync` fails
+  Error 1105; use `scripts/bd-sync.ps1`.
+- `.beads/issues.jsonl` is a passive export: still `bd export -o .beads/issues.jsonl`
+  before staging task state in a commit.
+- Beads are a public record including history and `bd remember` memories: never put
+  secrets, tokens, or personal data in a bead; env var names only.
 - Closing a milestone also means archiving its plan doc (`docs/planning/` → `docs/archive/`)
   with a corrected `Status:` line, and appending a row to `docs/log/INDEX.md`.
