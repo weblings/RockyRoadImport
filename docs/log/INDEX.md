@@ -35,3 +35,4 @@ stands and what resumes it. Planning docs stay clean: decisions, status, and poi
 | 2026-11-01 | Error and status copy audit: one `Couldn't …: reason.` voice in `messages.ts`, real plurals, source-scan test | RockyRoadImport-jmf |
 | 2026-11-01 | alphaTab #2979 fixed upstream (in 1.9.0, display per staff, playback part-wide); #2980 syllabic reply drafted around GP's in-band `-` convention | RockyRoadImport-aio |
 | 2026-11-01 | alphaTab 1.9.0: patch cut to the syllabic hunk, dej dynamics timeline retired for beat.dynamics, old/new sweep notes | RockyRoadImport-xdv |
+| 2026-12-11 | Beads Dolt sync rollout locked: App + ruleset, Ember seed, VM bootstrap, canary round-trip | RockyRoadImport-zuu, RockyRoadImport-q4j |
